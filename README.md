@@ -1,81 +1,116 @@
-# WebApp boilerplate with React JS and Flask API
+# E-Commerce JJJ-Shop
 
-Build web applications using React.js for the front end and python/flask for your backend API.
+Proyecto full-stack para una tienda online de **figuras artesanales** inspiradas en videojuegos y anime.  
+Incluye catálogo, carrito, autenticación con JWT y pasarela de pago mediante **Stripe**.
 
-- Documentation can be found here: https://4geeks.com/docs/start/react-flask-template
-- Here is a video on [how to use this template](https://www.loom.com/share/f37c6838b3f1496c95111e515e83dd9b)
-- Integrated with Pipenv for package managing.
-- Fast deployment to Render [in just a few steps here](https://4geeks.com/docs/start/deploy-to-render-com).
-- Use of .env file.
-- SQLAlchemy integration for database abstraction.
+Frontend en **React + Bootstrap**, backend en **Flask + Python**, base de datos **PostgreSQL** y ORM **SQLAlchemy**.
 
-### 1) Installation:
+## Tecnologías utilizadas
 
-> If you use Github Codespaces (recommended) or Gitpod this template will already come with Python, Node and the Posgres Database installed. If you are working locally make sure to install Python 3.10, Node 
+### Frontend
+![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E)
+![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB)
+![Bootstrap](https://img.shields.io/badge/bootstrap-%238511FA.svg?style=for-the-badge&logo=bootstrap&logoColor=white)
 
-It is recomended to install the backend first, make sure you have Python 3.10, Pipenv and a database engine (Posgress recomended)
+### Backend
+![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54)
+![Flask](https://img.shields.io/badge/flask-%23323330.svg?style=for-the-badge&logo=flask&logoColor=ffdd54)
+![SQLAlchemy](https://img.shields.io/badge/sqlalchemy-%23F05033.svg?style=for-the-badge&logo=sqlalchemy&logoColor=white)
+![PostgreSQl](https://img.shields.io/badge/postgresql-FF6C37?style=for-the-badge&logo=postgresql&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-black?style=for-the-badge&logo=JSON%20web%20tokens)
 
-1. Install the python packages: `$ pipenv install`
-2. Create a .env file based on the .env.example: `$ cp .env.example .env`
-3. Install your database engine and create your database, depending on your database you have to create a DATABASE_URL variable with one of the possible values, make sure you replace the valudes with your database information:
+### Otros
+- Pipenv
+- Node 20
+- Stripe API
+- Variables de entorno `.env`
 
-| Engine    | DATABASE_URL                                        |
-| --------- | --------------------------------------------------- |
-| SQLite    | sqlite:////test.db                                  |
-| MySQL     | mysql://username:password@localhost:port/example    |
-| Postgress | postgres://username:password@localhost:5432/example |
+## Características del proyecto
 
-4. Migrate the migrations: `$ pipenv run migrate` (skip if you have not made changes to the models on the `./src/api/models.py`)
-5. Run the migrations: `$ pipenv run upgrade`
-6. Run the application: `$ pipenv run start`
+- Catálogo dinámico de figuras artesanales.
+- Detalles de producto con imágenes y descripciones.
+- Sistema de carrito persistente.
+- Registro, login y autenticación con JWT.
+- Gestión de usuarios.
+- API REST con Flask.
+- Pagos seguros integrados con Stripe Checkout.
+- Diseño responsive con Bootstrap.
+- Arquitectura frontend-backend totalmente separada.
 
-> Note: Codespaces users can connect to psql by typing: `psql -h localhost -U gitpod example`
+## Instalación y configuración
 
-### Undo a migration
-
-You are also able to undo a migration by running
-
-```sh
-$ pipenv run downgrade
+### 1. Clonar el repositorio
+```bash
+git clone https://github.com/julia12navio/JJJShop-Ecommerce.git
 ```
 
-### Backend Populate Table Users
+# Backend (Flask)
 
-To insert test users in the database execute the following command:
-
-```sh
-$ flask insert-test-users 5
+### 2. Instalar dependencias
+```bash
+pipenv install
 ```
 
-And you will see the following message:
-
-```
-  Creating test users
-  test_user1@test.com created.
-  test_user2@test.com created.
-  test_user3@test.com created.
-  test_user4@test.com created.
-  test_user5@test.com created.
-  Users created successfully!
+### 3. Crear archivo `.env`
+```bash
+cp .env.example .env
 ```
 
-### **Important note for the database and the data inside it**
+Variables obligatorias:
+```
+DATABASE_URL=
+VITE_URL =
+STRIPE_API_KEY=
+```
 
-Every Github codespace environment will have **its own database**, so if you're working with more people eveyone will have a different database and different records inside it. This data **will be lost**, so don't spend too much time manually creating records for testing, instead, you can automate adding records to your database by editing ```commands.py``` file inside ```/src/api``` folder. Edit line 32 function ```insert_test_data``` to insert the data according to your model (use the function ```insert_test_users``` above as an example). Then, all you need to do is run ```pipenv run insert-test-data```.
+### 4. Migraciones de base de datos
+```bash
+pipenv run migrate
+pipenv run upgrade
+```
 
-### Front-End Manual Installation:
+### 5. Iniciar el backend
+```bash
+pipenv run start
+```
 
--   Make sure you are using node version 20 and that you have already successfully installed and runned the backend.
+# Frontend (React)
 
-1. Install the packages: `$ npm install`
-2. Start coding! start the webpack dev server `$ npm run start`
+### 6. Instalar dependencias
+```bash
+npm install
+```
 
-## Publish your website!
+### 7. Iniciar frontend
+```bash
+npm run start
+```
 
-This boilerplate it's 100% read to deploy with Render.com and Heroku in a matter of minutes. Please read the [official documentation about it](https://4geeks.com/docs/start/deploy-to-render-com).
+# Integración con Stripe
 
-### Contributors
+El proyecto está conectado a **Stripe Checkout**:
 
-This template was built as part of the 4Geeks Academy [Coding Bootcamp](https://4geeksacademy.com/us/coding-bootcamp) by [Alejandro Sanchez](https://twitter.com/alesanchezr) and many other contributors. Find out more about our [Full Stack Developer Course](https://4geeksacademy.com/us/coding-bootcamps/part-time-full-stack-developer), and [Data Science Bootcamp](https://4geeksacademy.com/us/coding-bootcamps/datascience-machine-learning).
+Para usar Stripe:
+1. Crear cuenta en https://stripe.com  
+2. Obtener claves pública y privada  
+3. Añadirlas al `.env`
 
-You can find other templates and resources like this at the [school github page](https://github.com/4geeksacademy/).
+# Scripts útiles
+
+### Ejecutar migraciones
+```bash
+pipenv run migrate
+pipenv run upgrade
+```
+
+### Deshacer última migración
+```bash
+pipenv run downgrade
+```
+
+# Despliegue
+ ![Render](https://img.shields.io/badge/Render-%46E3B7.svg?style=for-the-badge&logo=render&logoColor=white) 
+
+
